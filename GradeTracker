@@ -1,0 +1,46 @@
+mport java.util.Scanner;
+
+public class GradeTracker {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("=== Welcome to Student Grade Tracker ===");
+
+        System.out.print("Enter student name: ");
+        String name = input.nextLine();
+
+        System.out.print("Enter number of subjects: ");
+        int subjects = input.nextInt();
+
+        double total = 0;
+
+        for (int i = 1; i <= subjects; i++) {
+            System.out.print("Enter mark for subject " + i + ": ");
+            double mark = input.nextDouble();
+
+            // Validation
+            if (mark < 0 || mark > 100) {
+                System.out.println("Invalid mark! Enter between 0–100.");
+                i--;
+                continue;
+            }
+
+            total += mark;
+        }
+
+        double average = total / subjects;
+
+        System.out.println("\n=== Results ===");
+        System.out.println("Student: " + name);
+        System.out.println("Average: " + average);
+
+        if (average >= 50) {
+            System.out.println("Status: PASS");
+        } else {
+            System.out.println("Status: FAIL");
+        }
+
+        input.close();
+    }
+}
